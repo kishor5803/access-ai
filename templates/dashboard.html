@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% block heading %}Good to see you, {{ current_user }}.{% endblock %}
+{% block content %}
+<div class="stats">
+  {% if current_role == 'student' %}
+  <div class="stat"><small>Published lectures</small><strong>{{ counts.published }}</strong><span>Ready to study</span></div>
+  <div class="stat"><small>Learning tools</small><strong>STT · TTS · OCR</strong><span>Live captions & reading</span></div>
+  <div class="stat"><small>Your role</small><strong>Student</strong><span>Accessible learning workspace</span></div>
+  {% else %}
+  <div class="stat"><small>Total lectures</small><strong>{{ counts.lectures }}</strong><span>Across the platform</span></div>
+  <div class="stat"><small>Your lectures</small><strong>{{ counts.mine }}</strong><span>Created by you</span></div>
+  <div class="stat"><small>Registered users</small><strong>{{ counts.users }}</strong><span>Learning community</span></div>
+  {% endif %}
+</div>
+{% if current_role in ['teacher','admin'] %}
+<section class="panel create-panel">
+  <div><span class="tag">{{ 'ADMIN & TEACHER WORKSPACE' if current_role == 'admin' else 'TEACHER PORTAL' }}</span><h2>Start a new lecture</h2><p class="muted">Create a session, capture speech and save an accessible transcript.</p></div>
+  <form method="post" action="{{ url_for('create_lecture') }}" class="inline-form"><input name="title" placeholder="Lecture title" required><select name="language"><option value="en-IN">English (India)</option><option value="kn-IN">Kannada</option></select><button class="btn primary">Create lecture →</button></form>
+</section>
+{% else %}
+<section class="panel create-panel">
+  <div><span class="tag">STUDENT PORTAL</span><h2>Accessible learning workspace</h2><p class="muted">Open any published lecture for transcripts, AI summaries, keywords, revision questions, or use live captions and document reading.</p></div>
+  <div class="actions"><a class="btn primary" href="{{ url_for('classroom') }}">Open live captions →</a><a class="btn ghost" href="{{ url_for('documents') }}">Reading & OCR</a></div>
+</section>
+{% endif %}
+<div class="section-head"><div><span class="tag">LEARNING LIBRARY</span><h2>{{ 'Recent lectures' if current_role != 'student' else 'Published lectures' }}</h2></div><div class="actions">{% if current_role == 'admin' %}<a class="btn ghost" href="{{ url_for('admin_users') }}">Manage users</a>{% endif %}<a class="btn ghost" href="{{ url_for('classroom') }}">Open live classroom</a></div></div>
+<div class="lecture-grid">{% for l in lectures %}<a class="lecture-card" href="{{ url_for('lecture_detail',lecture_id=l.id) }}"><div class="lecture-icon">▤</div><span class="tag">{{ l.language }}</span><h3>{{ l.title }}</h3><p>{{ (l.summary or l.transcript or 'Lecture workspace — ready for content.')[:130] }}</p><small>{{ l.created_at }}{% if l.teacher_name %} · {{ l.teacher_name }}{% endif %}</small></a>{% else %}<div class="empty panel">No lectures yet. A teacher can create the first classroom session.</div>{% endfor %}</div>
+{% endblock %}

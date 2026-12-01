@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% block title %}ACCESS-AI | Inclusive learning{% endblock %}
+{% block heading %}Learning without barriers.{% endblock %}
+{% block content %}
+<section class="hero">
+ <div class="hero-copy"><span class="tag">AI-POWERED ACCESSIBILITY PLATFORM</span><h2>Every voice.<br><span class="gold">Every learner.</span></h2><p>One intelligent classroom assistant combining live captions, natural audio reading, OCR and lecture intelligence for students with visual and hearing impairments.</p><div class="actions"><a class="btn primary" href="{{ url_for('student_login') }}">Student Portal →</a><a class="btn ghost" href="{{ url_for('teacher_login') }}">Teacher Portal</a><a class="btn ghost" href="{{ url_for('register') }}">Create Account</a></div><div class="hero-note">English + ಕನ್ನಡ support · Built for inclusive classrooms · <a href="{{ url_for('admin_login') }}">Admin Sign In</a></div></div>
+ <div class="hero-visual"><div class="visual-orb">Aa</div><div class="float-card fc1">◉ <b>Live captions</b><small>Speech → text</small></div><div class="float-card fc2">♫ <b>Read aloud</b><small>Text → speech</small></div><div class="float-card fc3">✧ <b>AI lecture notes</b><small>Understand faster</small></div></div>
+</section>
+<section class="portal-grid">
+  <article class="panel portal-card">
+    <span class="tag">STUDENT PORTAL</span>
+    <h3>Accessible learning workspace</h3>
+    <p class="muted">View published lectures, access transcripts, read AI-generated summaries, explore keywords & revision questions, and use live captions and read-aloud tools.</p>
+    <div class="actions">
+      <a class="btn primary" href="{{ url_for('student_login') }}">Student Login →</a>
+      <a class="btn ghost" href="{{ url_for('student_register') }}">Create Student Account</a>
+    </div>
+  </article>
+  <article class="panel portal-card">
+    <span class="tag">TEACHER PORTAL</span>
+    <h3>Classroom management workspace</h3>
+    <p class="muted">Create classroom lectures, capture live English/Kannada speech captions, save transcripts, generate AI summaries, and download lecture PDF reports.</p>
+    <div class="actions">
+      <a class="btn primary" href="{{ url_for('teacher_login') }}">Teacher Login →</a>
+      <a class="btn ghost" href="{{ url_for('teacher_register') }}">Create Teacher Account</a>
+    </div>
+  </article>
+</section>
+<section class="feature-grid"><article class="feature"><span>01</span><h3>Live captions</h3><p>Follow classroom speech through readable real-time captions.</p></article><article class="feature"><span>02</span><h3>Read anything</h3><p>Convert documents and scanned notes into spoken content.</p></article><article class="feature"><span>03</span><h3>Understand more</h3><p>Generate summaries, keywords and revision questions.</p></article><article class="feature"><span>04</span><h3>Made inclusive</h3><p>Keyboard-friendly controls and adjustable reading preferences.</p></article></section>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block heading %}Live classroom{% endblock %}
+{% block content %}
+<div class="classroom-layout"><section class="panel live-panel"><div class="section-head"><div><span class="tag">REAL-TIME SPEECH RECOGNITION</span><h2>Live captions</h2></div><span class="live-badge"><i></i> READY</span></div>
+<div class="toolbar"><select id="speech-language"><option value="en-IN">English (India)</option><option value="kn-IN">Kannada (India)</option></select><button id="start-recognition" class="btn primary">● Start listening</button><button id="stop-recognition" class="btn ghost" disabled>Stop</button></div>
+<div id="caption-output" class="caption-output" aria-live="polite" aria-atomic="false"><span class="placeholder">Your live captions will appear here. Select a language and start listening.</span></div>
+<div class="toolbar"><button id="copy-captions" class="btn ghost">Copy captions</button><button id="clear-captions" class="btn ghost">Clear</button></div>
+<p id="speech-status" class="muted" role="status">Speech recognition availability will be checked by your browser.</p></section>
+<section class="panel side-panel"><span class="tag">SESSION WORKSPACE</span><h2>Save your lecture</h2><p class="muted">Teachers can save captured captions to a lecture record.</p><label>Lecture title<input id="live-title" placeholder="e.g. Introduction to AI"></label><button id="save-live-lecture" class="btn primary full">Save transcript</button><div class="note-box">Tip: Use Chrome or Edge and allow microphone access. Kannada availability depends on browser speech service support.</div><hr><h3>Accessibility controls</h3><label>Caption text size <input id="caption-size" type="range" min="18" max="36" value="25"></label><label class="check"><input id="high-contrast" type="checkbox"> High contrast captions</label></section></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static',filename='js/classroom.js') }}"></script>{% endblock %}

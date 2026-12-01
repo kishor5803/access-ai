@@ -1,0 +1,50 @@
+{% extends "base.html" %}{% block heading %}{{ portal_meta.tag|title if portal_meta else ('Create your account' if mode=='register' else 'Welcome back') }}{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <form class="panel auth-card" method="post">
+    <span class="tag">{{ portal_meta.tag if portal_meta else 'ACCESS-AI ACCOUNT' }}</span>
+    <h2>
+      {% if mode == 'register' %}
+        {{ 'Create Student Account' if portal == 'student' else ('Create Teacher Account' if portal == 'teacher' else 'Join the classroom') }}
+      {% else %}
+        {{ portal_meta.title if portal_meta else 'Sign in to continue' }}
+      {% endif %}
+    </h2>
+    {% if portal_meta %}<p class="muted">{{ portal_meta.subtitle }}</p>{% endif %}
+    {% if mode == 'register' %}<label>Full name<input name="name" required autocomplete="name"></label>{% endif %}
+    <label>Email address<input type="email" name="email" required autocomplete="email"></label>
+    <label>Password<input type="password" name="password" minlength="8" required autocomplete="{{ 'new-password' if mode=='register' else 'current-password' }}"></label>
+    {% if mode == 'register' %}
+      {% if portal in ['student', 'teacher'] %}
+        <input type="hidden" name="role" value="{{ portal }}">
+        <div class="role-badge">Registering as: <strong>{{ portal|title }}</strong></div>
+      {% else %}
+        <label>Account type
+          <select name="role">
+            <option value="student" {{ 'selected' if default_role == 'student' else '' }}>Student</option>
+            <option value="teacher" {{ 'selected' if default_role == 'teacher' else '' }}>Teacher</option>
+          </select>
+        </label>
+      {% endif %}
+    {% endif %}
+    <button class="btn primary full">{{ 'Create account' if mode=='register' else 'Sign in' }} →</button>
+    <p class="muted">
+      {% if mode == 'register' %}
+        Already registered?
+        <a href="{{ url_for(portal_meta.login_endpoint) if portal_meta else url_for('login') }}">Sign in</a>
+      {% elif portal_meta and portal_meta.register_endpoint %}
+        New {{ portal }}? <a href="{{ url_for(portal_meta.register_endpoint) }}">Create {{ portal }} account</a>
+      {% elif portal != 'admin' %}
+        New to ACCESS-AI? <a href="{{ url_for('register') }}">Create an account</a>
+      {% else %}
+        Use the bootstrap or administrator credentials to manage users.
+      {% endif %}
+    </p>
+    <div class="portal-switch muted">
+      <a href="{{ url_for('student_login') }}">Student Portal</a> ·
+      <a href="{{ url_for('teacher_login') }}">Teacher Portal</a> ·
+      <a href="{{ url_for('admin_login') }}">Admin Sign In</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}ACCESS-AI{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') if current_user else url_for('index') }}"><span class="brand-mark">A</span><span>ACCESS<span class="gold">-AI</span><small>Accessible learning</small></span></a>
+    {% if current_user %}
+    <div class="nav-label">WORKSPACE</div>
+    <a href="{{ url_for('student_dashboard') if current_role == 'student' else (url_for('teacher_dashboard') if current_role == 'teacher' else url_for('dashboard')) }}">▦ <span>Dashboard</span></a>
+    <a href="{{ url_for('classroom') }}">◉ <span>Live classroom</span></a>
+    <a href="{{ url_for('documents') }}">▤ <span>Reading & OCR</span></a>
+    {% if current_role == 'admin' %}<a href="{{ url_for('admin_users') }}">♙ <span>User management</span></a>{% endif %}
+    <div class="sidebar-bottom"><div class="user-chip"><div class="avatar">{{ current_user[0]|upper }}</div><div><b>{{ current_user }}</b><small>{{ current_role|title }}</small></div></div><a href="{{ url_for('logout') }}">↪ <span>Sign out</span></a></div>
+    {% else %}
+    <div class="nav-label">PORTALS</div>
+    <a href="{{ url_for('student_login') }}">◉ <span>Student Portal</span></a>
+    <a href="{{ url_for('teacher_login') }}">▤ <span>Teacher Portal</span></a>
+    <a href="{{ url_for('admin_login') }}">♙ <span>Admin Sign In</span></a>
+    <a href="{{ url_for('register') }}">＋ <span>Create Account</span></a>
+    {% endif %}
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><span class="eyebrow">ACCESSIBILITY • INTELLIGENCE • INCLUSION</span><h1>{% block heading %}Your learning space{% endblock %}</h1></div><div class="top-actions"><span class="status-dot"></span> System ready <span class="lang-pill">EN / ಕನ್ನಡ</span></div></header>
+    {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}
+    {% block content %}{% endblock %}
+    <footer>ACCESS-AI <span>•</span> Designed for inclusive classrooms</footer>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body></html>
